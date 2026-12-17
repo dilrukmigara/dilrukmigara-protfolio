@@ -126,6 +126,8 @@ const skills = [
   ],
 ] as const;
 function Portfolio() {
+  const [category, choose] = useState(0);
+  const [, , stack, extra] = skills[category];
   const [skill, select] = useState("ESP32");
   const [project, show] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
@@ -140,46 +142,67 @@ function Portfolio() {
       <main>
         <Hero />
         <Experience />
-        <div className="workbench">
+        <div className="tint">
+          <Projects open={open} />
+          <div className="shell archive">
+            <details>
+              <summary>Engineering project notes (10)</summary>
+              {projects.map(([name, field, year], i) => (
+                <button className="row" key={name} onClick={() => open(i)}>
+                  <span>{field}</span>
+                  <b>{name}</b>
+                  {year}
+                  <ArrowUpRight />
+                </button>
+              ))}
+            </details>
+          </div>
+        </div>
+        <div className="workbench shell">
           <section id="skills">
             <small>Hands-on experience</small>
             <h2>Technical skills</h2>
             <p>Select a technology to see where I used it.</p>
-            <div className="grid">
-              {skills.map(([name, Icon, stack, extra]) => (
-                <article key={name}>
-                  <Icon />
-                  <h3>{name}</h3>
-                  <div>
-                    {stack.split("|").map((s) => (
-                      <button
-                        key={s}
-                        aria-pressed={skill === s}
-                        onClick={() => {
-                          select(s);
-                          document
-                            .getElementById("matches")
-                            ?.scrollIntoView({ block: "nearest" });
-                        }}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                  <p>{extra}</p>
-                </article>
-              ))}
-            </div>
-            <div id="matches" aria-live="polite">
-              <small>{skill} / Related work</small>
-              {projects.map(
-                ([name, , , , stack], i) =>
-                  stack.split("|").includes(skill) && (
-                    <button key={name} onClick={() => open(i)}>
-                      {name} <ArrowUpRight />
-                    </button>
-                  ),
-              )}
+            <div className="toolkit">
+              <div className="categories">
+                {skills.map(([name, Icon, list], i) => (
+                  <button
+                    key={name}
+                    aria-pressed={category === i}
+                    onClick={() => {
+                      choose(i);
+                      select(list.split("|")[0]);
+                    }}
+                  >
+                    <Icon />
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <article>
+                <h3>{skills[category][0]}</h3>
+                {stack.split("|").map((s) => (
+                  <button
+                    key={s}
+                    aria-pressed={skill === s}
+                    onClick={() => select(s)}
+                  >
+                    {s}
+                  </button>
+                ))}
+                <p>Also working with {extra}.</p>
+                <div id="matches" aria-live="polite">
+                  <small>{skill} / Related work</small>
+                  {projects.map(
+                    ([name, , , , stack], i) =>
+                      stack.split("|").includes(skill) && (
+                        <button key={name} onClick={() => open(i)}>
+                          {name} <ArrowUpRight />
+                        </button>
+                      ),
+                  )}
+                </div>
+              </article>
             </div>
             <h3>Currently exploring</h3>
             <p>
@@ -189,39 +212,14 @@ function Portfolio() {
             </p>
           </section>
         </div>
-        <Skills />
-        <Projects open={open} />
-        <div className="workbench">
-          <section id="project-index">
-            <small>Project notes</small>
-            <h2>Engineering project index</h2>
-            {projects.slice(0, 3).map(([name, field, year, , stack], i) => (
-              <button className="row" key={name} onClick={() => open(i)}>
-                <small>{field}</small>
-                <strong>{name}</strong>
-                <span>{stack.split("|").slice(0, 2).join(" · ")}</span>
-                {year}
-                <ArrowUpRight />
-              </button>
-            ))}
-            <details>
-              <summary>More projects (7)</summary>
-              {projects.slice(3).map(([name, field, year, , stack], i) => (
-                <button className="row" key={name} onClick={() => open(i + 3)}>
-                  <small>{field}</small>
-                  <strong>{name}</strong>
-                  <span>{stack.split("|").slice(0, 2).join(" · ")}</span>
-                  {year}
-                  <ArrowUpRight />
-                </button>
-              ))}
-            </details>
-          </section>
-        </div>
+        <details className="deep">
+          <summary>Full technical profile & SecureEdge research</summary>
+          <Skills />
+        </details>
         <Leadership />
       </main>
       <Footer />
-      <div className="workbench">
+      <div className="workbench shell">
         <dialog ref={modal} aria-labelledby="project-title">
           <button aria-label="Close" onClick={() => modal.current?.close()}>
             <X />

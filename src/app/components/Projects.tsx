@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import {
   ExternalLink,
   Github,
@@ -109,7 +110,7 @@ export function Projects({ open }: { open: (index: number) => void }) {
     {
       title: "Digital Marketing Dashboard",
       description:
-        "Comprehensive analytics dashboard for Goal Marketing agency. Tracks campaign performance, ROI metrics, and client engagement with real-time insights.",
+        "Comprehensive analytics dashboard for Goal Digitals agency. Tracks campaign performance, ROI metrics, and client engagement with real-time insights.",
       icon: LineChart,
       image:
         "https://images.unsplash.com/photo-1599658880436-c61792e70672?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwbWFya2V0aW5nJTIwYW5hbHl0aWNzfGVufDF8fHx8MTc3NTYzMDE5MXww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -124,311 +125,74 @@ export function Projects({ open }: { open: (index: number) => void }) {
     },
   ];
 
-  const handleProjectClick = (path: string, e: React.MouseEvent) => {
-    if (path.startsWith("http")) {
-      return; // allow natural browser navigation to external site/subdomain
-    }
-    e.preventDefault();
-    window.history.pushState({}, "", path);
-    window.dispatchEvent(new Event("popstate"));
-    window.scrollTo(0, 0);
-  };
-
+  const [expanded, toggle] = useState(false);
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-[#72caff] to-[#64e2c0] bg-clip-text text-transparent">
-              Featured Projects
-            </span>
-          </h2>
-          <p className="text-gray-400 text-lg">
-            Building Solutions with IoT and Embedded Systems
-          </p>
-        </motion.div>
-
-        {/* Featured Projects */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-          {projects
-            .filter((p) => p.featured)
-            .map((project, index) => {
-              const Icon = project.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
-                  className="group relative"
-                >
-                  <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-all duration-300 h-full flex flex-col justify-between">
-                    {/* Glowing effect */}
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-2xl"
-                      style={{
-                        background: `radial-gradient(circle at top, ${project.color}30, transparent)`,
-                      }}
-                    ></div>
-
-                    <div className="relative z-10 flex flex-col h-full justify-between">
-                      <div>
-                        {/* Image */}
-                        <div className="relative h-64 overflow-hidden">
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#091322] via-[#091322]/50 to-transparent"></div>
-
-                          {/* Icon overlay */}
-                          <div
-                            className="absolute top-4 left-4 p-3 rounded-xl backdrop-blur-sm"
-                            style={{
-                              backgroundColor: `${project.color}20`,
-                              borderWidth: "1px",
-                              borderColor: `${project.color}50`,
-                            }}
-                          >
-                            <Icon size={28} style={{ color: project.color }} />
-                          </div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="p-6">
-                          {"badge" in project && project.badge && (
-                            <div className="mb-2.5">
-                              <span
-                                className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider"
-                                style={{
-                                  backgroundColor: `${project.color}18`,
-                                  borderWidth: "1px",
-                                  borderColor: `${project.color}45`,
-                                  color: project.color,
-                                }}
-                              >
-                                {project.badge}
-                              </span>
-                            </div>
-                          )}
-                          <h3
-                            className="text-2xl font-bold mb-3"
-                            style={{ color: project.color }}
-                          >
-                            {project.title}
-                          </h3>
-                          <p className="text-gray-300 mb-4 line-clamp-3">
-                            {project.description}
-                          </p>
-
-                          {/* Tags */}
-                          <div className="flex flex-wrap gap-2 mb-6">
-                            {project.tags.map((tag, i) => (
-                              <span
-                                key={i}
-                                className="px-3 py-1 rounded-full text-xs font-medium"
-                                style={{
-                                  backgroundColor: `${project.color}15`,
-                                  borderWidth: "1px",
-                                  borderColor: `${project.color}30`,
-                                  color: project.color,
-                                }}
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Actions */}
-                      <div className="p-6 pt-0 flex flex-wrap gap-3">
-                        {project.projectPath ? (
-                          <a
-                            href={project.projectPath}
-                            target={
-                              project.projectPath.startsWith("http")
-                                ? "_blank"
-                                : undefined
-                            }
-                            rel={
-                              project.projectPath.startsWith("http")
-                                ? "noopener noreferrer"
-                                : undefined
-                            }
-                            onClick={(e) =>
-                              handleProjectClick(project.projectPath!, e)
-                            }
-                            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all hover:bg-opacity-80 cursor-pointer"
-                            style={{
-                              backgroundColor: `${project.color}20`,
-                              borderWidth: "1px",
-                              borderColor: `${project.color}50`,
-                              color: project.color,
-                            }}
-                          >
-                            <ExternalLink size={16} />
-                            {"badge" in project && project.badge
-                              ? "Explore Research"
-                              : "View Project"}
-                          </a>
-                        ) : "badge" in project && project.badge ? (
-                          <a
-                            href="#skills"
-                            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all hover:bg-opacity-80 cursor-pointer"
-                            style={{
-                              backgroundColor: `${project.color}20`,
-                              borderWidth: "1px",
-                              borderColor: `${project.color}50`,
-                              color: project.color,
-                            }}
-                          >
-                            <ExternalLink size={16} />
-                            Research Focus
-                          </a>
-                        ) : (
-                          <button
-                            onClick={() =>
-                              open(project.icon === Settings ? 9 : 4)
-                            }
-                            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all cursor-pointer"
-                            style={{
-                              backgroundColor: `${project.color}20`,
-                              borderWidth: "1px",
-                              borderColor: `${project.color}50`,
-                              color: project.color,
-                            }}
-                          >
-                            <ExternalLink size={16} />
-                            View Details
-                          </button>
-                        )}
-
-                        {project.githubLink && (
-                          <a
-                            href={project.githubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 rounded-lg border border-white/20 hover:border-white/40 transition-all hover:bg-white/5 flex items-center justify-center"
-                            title="GitHub profile"
-                          >
-                            <Github
-                              size={20}
-                              className="text-gray-400 hover:text-white"
-                            />
-                          </a>
-                        )}
-
-                        {project.linkedinLink && (
-                          <a
-                            href={project.linkedinLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 rounded-lg border border-white/20 hover:border-white/40 transition-all hover:bg-[#72caff]/10 hover:border-[#72caff]/40 flex items-center justify-center"
-                            title="LinkedIn Post"
-                          >
-                            <Linkedin
-                              size={20}
-                              className="text-gray-400 hover:text-[#72caff]"
-                            />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-        </div>
-
-        {/* Other Projects */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {projects
-            .filter((p) => !p.featured)
-            .map((project, index) => {
-              const Icon = project.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="group relative"
-                >
-                  <div className="relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 transition-all duration-300 h-full">
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"
-                      style={{
-                        background: `radial-gradient(circle at top, ${project.color}20, transparent)`,
-                      }}
-                    ></div>
-
-                    <div className="relative z-10">
-                      {/* Image */}
-                      <div className="relative h-40 overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#091322] to-transparent"></div>
-
-                        <div
-                          className="absolute top-3 left-3 p-2 rounded-lg backdrop-blur-sm"
-                          style={{
-                            backgroundColor: `${project.color}20`,
-                            borderWidth: "1px",
-                            borderColor: `${project.color}50`,
-                          }}
-                        >
-                          <Icon size={20} style={{ color: project.color }} />
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className="p-4">
-                        <h3
-                          className="font-bold mb-2"
-                          style={{ color: project.color }}
-                        >
-                          {project.title}
-                        </h3>
-                        <p className="text-gray-400 text-sm mb-3 ">
-                          {project.description}
-                        </p>
-
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-1">
-                          {project.tags.slice(0, 3).map((tag, i) => (
-                            <span
-                              key={i}
-                              className="px-2 py-1 rounded text-xs"
-                              style={{
-                                backgroundColor: `${project.color}15`,
-                                color: project.color,
-                              }}
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-        </div>
+    <section id="projects" className="shell gallery">
+      <small>Portfolio</small>
+      <h2>Selected projects</h2>
+      <div className="tiles">
+        {projects
+          .slice(0, expanded ? 8 : 3)
+          .map(
+            (
+              {
+                title,
+                description,
+                image,
+                tags,
+                icon: Icon,
+                projectPath,
+                linkedinLink,
+              },
+              i,
+            ) => (
+              <article key={title}>
+                <div className="cover">
+                  <Icon />
+                  <img
+                    loading="lazy"
+                    src={image}
+                    alt=""
+                    onError={(e) => (e.currentTarget.hidden = true)}
+                  />
+                </div>
+                <div className="caption">
+                  <small>{tags.slice(0, 3).join(" · ")}</small>
+                  <h3>
+                    {i === 0
+                      ? "SecureEdge"
+                      : i === 1
+                        ? "Smart farm monitoring"
+                        : title}
+                  </h3>
+                  <p>
+                    {i === 0
+                      ? "My final-year research explores real-time intrusion detection on ESP32-S3 using TinyML, transfer learning and FreeRTOS."
+                      : description}
+                  </p>
+                  {projectPath ? (
+                    <a href={projectPath}>
+                      {i === 0 ? "Explore research" : "Open project"}{" "}
+                      <ArrowUpRight />
+                    </a>
+                  ) : i === 2 || i === 3 ? (
+                    <button onClick={() => open(i === 2 ? 9 : 4)}>
+                      View details <ArrowUpRight />
+                    </button>
+                  ) : null}
+                  {linkedinLink && <a href={linkedinLink}>LinkedIn ↗</a>}
+                </div>
+              </article>
+            ),
+          )}
       </div>
+      <button
+        className="more"
+        aria-expanded={expanded}
+        onClick={() => toggle(!expanded)}
+      >
+        {expanded ? "Show fewer projects −" : "Show 5 more projects +"}
+      </button>
     </section>
   );
 }
