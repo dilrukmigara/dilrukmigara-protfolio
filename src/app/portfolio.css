@@ -1,0 +1,453 @@
+html:has(.folio) {
+  color-scheme: dark;
+  background: #101011;
+  scrollbar-color: #666 #111;
+}
+body:has(.folio) {
+  margin: 0;
+  background: #101011;
+}
+.folio,
+.folio dialog {
+  font:
+    16px/1.55 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: #f5f5f2;
+  background: #101011;
+  --line: 1px solid #333335;
+  --muted: #b0b0b3;
+}
+.folio * {
+  box-sizing: border-box;
+}
+.folio {
+  width: min(88%, 1160px);
+  margin: auto;
+}
+.folio :is(p, h1, h2, h3, figure) {
+  margin: 0;
+}
+.folio :is(button, a, summary) {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.folio button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+}
+.folio svg {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  transition: transform 0.25s;
+}
+.folio :is(a, button):hover svg {
+  transform: translate(2px, -2px);
+}
+.folio :where(header, nav, .actions, .pill, .row, .item, #matches) {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.folio header {
+  height: 88px;
+  border-bottom: var(--line);
+  position: relative;
+  z-index: 2;
+}
+.folio .mark {
+  font: bold 30px Arial;
+  letter-spacing: -2px;
+}
+.folio .mark span {
+  color: #999;
+}
+.folio nav {
+  margin: auto;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.folio nav a:hover,
+.folio summary:hover {
+  color: white;
+}
+.folio .pill {
+  border: 1px solid #49494b;
+  padding: 13px 21px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 14px;
+  width: fit-content;
+}
+.folio header .pill {
+  padding: 9px 17px;
+}
+.folio .solid,
+.folio .pill:hover,
+.folio article button[aria-pressed="true"] {
+  color: #151515;
+  background: #f5f5f2;
+}
+.folio .solid:hover {
+  background: #ccc;
+}
+.folio .mobile {
+  display: none;
+}
+.folio .intro {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: clamp(68px, 7vw, 105px) 0;
+}
+.folio small,
+.folio figcaption {
+  font:
+    11px/1.6 "SFMono-Regular",
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.45px;
+  color: var(--muted);
+}
+.folio i {
+  display: inline-block;
+  background: #eee;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  margin: 0 9px 2px 3px;
+  box-shadow: 0 0 0 4px #2c2c2c;
+}
+.folio h1 {
+  font-size: clamp(56px, 7.5vw, 101px);
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+  font-weight: 500;
+  margin: 26px 0 14px;
+}
+.folio em {
+  font-family: Georgia, serif;
+  color: #ccc;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+.folio h2 {
+  font-size: clamp(33px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 16px 0 36px;
+  font-weight: 500;
+}
+.folio .intro h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.035em;
+  margin: 0 0 22px;
+}
+.folio p {
+  max-width: 55ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.folio .actions {
+  margin-top: 34px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.folio figure {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #575757, #232323);
+  border-radius: 6px;
+  aspect-ratio: 1/1.08;
+}
+.folio figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(1);
+  transform: scale(1.15);
+  transform-origin: top;
+}
+.folio figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 52px 24px 20px;
+  background: linear-gradient(transparent, #000c);
+  color: white;
+}
+.folio section,
+.folio footer {
+  padding: 74px 0;
+  border-top: var(--line);
+}
+.folio .row,
+.folio .item {
+  border-top: var(--line);
+  padding: 28px 0;
+  width: 100%;
+  color: var(--muted);
+}
+.folio .row small,
+.folio .item small {
+  flex: 0 0 22%;
+}
+.folio strong {
+  font-size: clamp(20px, 2vw, 27px);
+  letter-spacing: -0.04em;
+  color: #fafafa;
+  font-weight: 500;
+  flex: 1;
+}
+.folio .row span {
+  width: 23%;
+  font-size: 14px;
+}
+.folio .row:hover,
+.folio .paper:hover,
+.folio article button:hover {
+  background: #252526;
+}
+.folio summary {
+  border-top: var(--line);
+  padding: 20px 0;
+  color: var(--muted);
+}
+.folio .paper {
+  display: block;
+  border: var(--line);
+  padding: 4%;
+  margin-top: 30px;
+  background: #19191a;
+  border-radius: 8px;
+}
+.folio .paper strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 34px;
+}
+.folio .paper p {
+  margin: 8px 0 18px;
+  max-width: 74ch;
+}
+.folio .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #333;
+  border: var(--line);
+  margin-top: 28px;
+}
+.folio article {
+  background: #151516;
+  padding: 28px;
+}
+.folio article svg {
+  width: 26px;
+  height: 26px;
+  color: #ccc;
+}
+.folio h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: white;
+  margin: 16px 0;
+}
+.folio article button {
+  border: var(--line);
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  margin: 0 6px 7px 0;
+}
+.folio article p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.folio #matches {
+  padding: 24px;
+  background: #222;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+  scroll-margin: 16px;
+}
+.folio #matches button:hover,
+.folio footer a:hover {
+  text-decoration: underline;
+}
+.folio .item {
+  align-items: start;
+}
+.folio .item h3 {
+  margin: 0 0 6px;
+}
+.folio .item div {
+  max-width: 65ch;
+}
+.folio footer > a {
+  font-size: clamp(19px, 3vw, 36px);
+  letter-spacing: -0.04em;
+}
+.folio footer .actions {
+  gap: 24px;
+}
+.folio footer p {
+  margin-top: 48px;
+  font-size: 13px;
+}
+.folio dialog {
+  margin: auto;
+  width: min(92%, 540px);
+  padding: 36px;
+  border: var(--line);
+  border-radius: 12px;
+  background: #19191a;
+}
+.folio dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(6px);
+}
+.folio dialog button {
+  float: right;
+  padding: 6px;
+}
+.folio dialog h2 {
+  font-size: 34px;
+  margin: 28px 0 16px;
+}
+.folio dialog p {
+  margin-bottom: 22px;
+}
+.folio dialog a {
+  margin-top: 24px;
+}
+@media (max-width: 950px) {
+  .folio .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .folio .row span {
+    display: none;
+  }
+  .folio nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .folio header {
+    height: 70px;
+    gap: 16px;
+  }
+  .folio header .pill {
+    margin-left: auto;
+  }
+  .folio .mobile {
+    display: block;
+    padding: 10px;
+  }
+  .folio nav {
+    display: none;
+  }
+  .folio nav.expanded {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #181818;
+    padding: 24px;
+    gap: 22px;
+    border: var(--line);
+  }
+  .folio .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 54px 0;
+  }
+  .folio figure {
+    width: min(100%, 440px);
+    aspect-ratio: 1.12;
+  }
+  .folio h1 {
+    font-size: 13vw;
+  }
+  .folio .pill {
+    padding: 12px 14px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .folio small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .folio .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .folio .row strong {
+    grid-area: 2/1;
+    font-size: 21px;
+  }
+  .folio .row svg {
+    grid-area: 2/2;
+    justify-self: end;
+  }
+  .folio .item {
+    display: block;
+  }
+  .folio .item h3 {
+    margin-top: 10px;
+  }
+  .folio section,
+  .folio footer {
+    padding: 48px 0;
+  }
+  .folio .paper,
+  .folio article,
+  .folio dialog {
+    padding: 22px;
+  }
+  .folio #matches,
+  .folio footer .actions {
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 580px) {
+  .folio .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.folio) {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio * {
+    transition: none !important;
+  }
+}
+html:has(.folio)::-webkit-scrollbar-thumb {
+  background: #666;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.folio) {
+    scroll-behavior: auto;
+  }
+}
