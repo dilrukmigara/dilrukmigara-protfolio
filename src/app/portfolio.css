@@ -56,7 +56,6 @@ html:has(.portfolio)::-webkit-scrollbar-thumb {
 .actions,
 .socials,
 .ventures a,
-.chip,
 .credits,
 .socials span {
   display: flex;
@@ -231,21 +230,6 @@ html:has(.portfolio)::-webkit-scrollbar-thumb {
   transform: scale(1.1);
   transform-origin: top;
 }
-.chip {
-  position: absolute;
-  bottom: 10%;
-  left: -12%;
-  background: #fffffff5;
-  border-radius: 16px;
-  padding: 12px 18px;
-  font-size: 12px;
-  box-shadow: 0 10px 35px #123f7724;
-}
-.chip b {
-  display: block;
-  font-size: 15px;
-}
-.chip svg,
 .ventures svg:first-child,
 .history h2 svg {
   background: #dfeaff;
@@ -671,9 +655,6 @@ footer a:hover {
     border-radius: 50%;
     aspect-ratio: 1;
   }
-  .chip {
-    display: none;
-  }
   .availability,
   .actions,
   .socials {
@@ -829,5 +810,80 @@ footer a:hover {
     background: white;
     color: #2558c7;
     box-shadow: 0 2px 8px #17356c1c;
+  }
+}
+.researchOverview {
+  border-radius: 20px;
+  background: linear-gradient(115deg, #102442, #11365a);
+  padding: 30px;
+  color: #f4f9ff;
+  margin: 32px 0 12px;
+}
+.researchOverview header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.portfolio .researchOverview small,
+.researchOverview a,
+.researchOverview svg {
+  color: #79e2d0;
+}
+.portfolio .researchOverview a:hover {
+  color: white;
+}
+.researchOverview h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin: 6px 0 0;
+}
+.researchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.researchGrid > div {
+  border-top: 1px solid #ffffff36;
+  padding-top: 20px;
+}
+.researchGrid h4 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 10px 0 6px;
+}
+.researchGrid b {
+  font-size: 13px;
+  color: #a7d8ff;
+  font-weight: 500;
+}
+.portfolio .researchGrid p {
+  font-size: 14px;
+  color: #d2e1f4;
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  .researchGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .researchGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .researchOverview {
+    padding: 20px;
+  }
+  .researchGrid > div {
+    padding-top: 14px;
+  }
+  .researchGrid svg {
+    float: left;
+    margin-right: 10px;
+  }
+  .researchGrid h4 {
+    margin-top: 0;
   }
 }

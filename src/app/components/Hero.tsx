@@ -8,7 +8,6 @@ import {
   MessageCircle,
   BookOpen,
   Layers,
-  Cpu,
   MapPin,
 } from "lucide-react";
 import portrait from "../../assets/profile.jpg";
@@ -63,12 +62,6 @@ export function Hero() {
           <div className="portrait">
             <div className="photo">
               <img src={portrait} alt="Dilruk Migara Wickramarachchi" />
-            </div>
-            <div className="chip">
-              <Cpu />{" "}
-              <span>
-                <b>Firmware</b>C / ESP32
-              </span>
             </div>
           </div>
         </div>
